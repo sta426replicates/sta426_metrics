@@ -6,8 +6,8 @@ abstract: >-
   sets: false positive rate, TPR by fold change, observed FDR, FDR-TPR curves and
   log2 fold change correlation.
 authors:
-  - given-names: "FIRSTNAME"
-    family-names: "LASTNAME"
+  - given-names: "Amira"
+    family-names: "Wildberger"
 license: MIT
 version: 0.1.0
 references:
