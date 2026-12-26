@@ -39,10 +39,10 @@ truth's own `is_DE` is used.
 | `n_truth_de` | truth-DE genes (overall and per fold-change bin) |
 | `tp`, `fp` | called genes that are / are not truth-DE |
 | `tpr` | TP / truth-DE, overall and per bin of the truth's `|log2FC|` |
-| `observed_fdr` | FP / max(called, 1): 0 when nothing is called |
+| `observed_fdr` | FP / called; `NA` (undefined) when nothing is called |
 | `logfc_pearson`, `logfc_spearman` | log2FC vs the truth's, all genes finite in both |
 | `logfc_pearson_truthde`, `logfc_mae_truthde` | the same on truth-DE genes; median absolute error |
-| curve `tpr`, `fdr` | at 52 padj thresholds from 1e-6 to 1, including 0.01, 0.05 and 0.1 |
+| curve `tpr`, `fdr` | at 52 padj thresholds from 1e-6 to 1, including 0.01, 0.05 and 0.1; here `fdr` is 0 when nothing is called |
 
 A gene is called at `padj < alpha` (strict, like sta426_truth). Untested genes
 (`NA` padj) are not called. A gene missing from the truth counts as not DE.

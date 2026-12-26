@@ -8,8 +8,9 @@
 # Conventions
 #   * A gene is called when padj < alpha (strict, as in sta426_truth and sta426_de).
 #     Untested genes (NA padj) are not called.
-#   * Observed FDR is FP / max(R, 1), i.e. 0 when nothing is called, as in the
-#     definition of the FDR. n_called is reported next to it so this stays visible.
+#   * Observed FDR is FP / called, and NA when nothing is called (undefined), as in
+#     the plan. n_called is reported next to it. The FDR-TPR curve instead uses 0
+#     at thresholds where nothing is called, so that every curve starts at (0, 0).
 #   * A gene missing from the truth table counts as not DE.
 #   * TPR bins use |log2FC| of the truth (median over the four methods on all
 #     replicates), so a gene is in the same bin for every method and every n.
@@ -79,7 +80,7 @@ truth_metrics <- function(de, truth, alpha, fc_breaks, truth_alpha = NULL) {
     metric_row("tp", tp),
     metric_row("fp", fp),
     metric_row("tpr", if (n_true > 0) tp / n_true else NA),
-    metric_row("observed_fdr", fp / max(tp + fp, 1)),
+    metric_row("observed_fdr", if (tp + fp > 0) fp / (tp + fp) else NA),
     # Correlation of log2FC with the truth: all genes, and truth-DE genes only.
     metric_row("logfc_pearson", safe_cor(de$logFC, a$logFC, "pearson")),
     metric_row("logfc_spearman", safe_cor(de$logFC, a$logFC, "spearman")),
